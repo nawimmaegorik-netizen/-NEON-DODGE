@@ -1,6 +1,8 @@
-# NEON DODGE
+# KNIFE HIT
 
-A native Android arcade game. Drag the ship left and right, avoid pink hazards, and collect cyan crystals. The game gets faster as you survive.
+Native Android arcade game inspired by the classic knife-throwing arcade mechanic.
+
+Tap to throw knives into a rotating wooden log. Avoid the knives already stuck in the log, collect apples, and clear each level. Rotation direction and speed change as levels progress. Your best score is saved locally.
 
 ## Build
 GitHub Actions builds a debug APK automatically on every push to `main`.
