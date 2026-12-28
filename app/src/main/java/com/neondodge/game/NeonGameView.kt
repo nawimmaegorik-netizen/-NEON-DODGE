@@ -18,6 +18,7 @@ class NeonGameView(context: Context) : View(context) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var playerX = .5f
     private var score = 0
+    private var scoreProgress = 0f
     private var crystals = 0
     private var spawn = 0f
     private var last = 0L
@@ -31,6 +32,12 @@ class NeonGameView(context: Context) : View(context) {
 
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
+        if (mode == Mode.PLAYING) {
+            val now = System.nanoTime()
+            val dt = if (last == 0L) 0f else ((now - last) / 1_000_000_000f).coerceIn(0f, .05f)
+            last = now
+            update(dt)
+        }
         val w = width.toFloat(); val h = height.toFloat()
         c.drawRect(0f,0f,w,h,bg)
         stars.forEachIndexed { i,s ->
@@ -112,9 +119,11 @@ class NeonGameView(context: Context) : View(context) {
         button(c,w/2,h*.56f,action)
         if(mode==Mode.OVER) text(c,"BEST  $best",w/2,h*.64f,14f,Color.LTGRAY,false)
     }
-    private fun start() { things.clear(); score=0; crystals=0; spawn=0f; elapsed=0f; playerX=.5f; mode=Mode.PLAYING; last=System.nanoTime(); invalidate() }
+    private fun start() { things.clear(); score=0; scoreProgress=0f; crystals=0; spawn=0f; elapsed=0f; playerX=.5f; mode=Mode.PLAYING; last=System.nanoTime(); invalidate() }
     private fun update(dt:Float) {
-        elapsed+=dt; score+=(dt*12).toInt()
+        elapsed+=dt
+        scoreProgress += dt * 12f
+        score = scoreProgress.toInt() + crystals * 35
         spawn-=dt
         val difficulty=1f+(elapsed/24f).coerceAtMost(2.4f)
         if(spawn<=0f) {
@@ -126,7 +135,7 @@ class NeonGameView(context: Context) : View(context) {
         while(iterator.hasNext()) {
             val t=iterator.next(); t.y+=t.speed*dt
             if(t.y>.88f && abs(t.x-playerX)<(if(t.crystal) .045f else .065f)) {
-                if(t.crystal) { crystals++; score+=35; iterator.remove(); continue }
+                if(t.crystal) { crystals++; score = scoreProgress.toInt() + crystals * 35; iterator.remove(); continue }
                 else { mode=Mode.OVER; if(score>best) { best=score; prefs.edit().putInt("best",best).apply() }; break }
             }
             if(t.y>1.1f) iterator.remove()
@@ -153,10 +162,4 @@ class NeonGameView(context: Context) : View(context) {
     }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); last=System.nanoTime(); postInvalidateOnAnimation() }
     override fun onDetachedFromWindow() { super.onDetachedFromWindow() }
-    override fun computeScroll() {
-        if(mode==Mode.PLAYING) {
-            val now=System.nanoTime(); val dt=((now-last)/1_000_000_000f).coerceIn(0f,.05f); last=now
-            update(dt); postInvalidateOnAnimation()
-        }
-    }
 }
