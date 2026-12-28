@@ -223,7 +223,7 @@ class NeonGameView(context: Context) : View(context) {
         drawLog(c,cx,cy,r)
         drawKnife(c,cx,cy+r-3,PI.toFloat()/2f,.75f)
         text(c,"THROW • HIT • SURVIVE",w/2,h*.68f,14f,Color.LTGRAY)
-        text(c,"Don't hit another knife.",w/2,h*.715f,12f,Color.LTGRAY,false)
+        text(c,"Don't hit another knife.",w/2,h*.715f,12f,Color.LTGRAY,Paint.Align.CENTER,false)
         button(c,w/2,h*.81f,"PLAY")
         text(c,"BEST  $best",w/2,h*.90f,13f,gold)
     }
