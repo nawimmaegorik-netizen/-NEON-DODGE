@@ -52,7 +52,7 @@ class NeonGameView(context: Context) : View(context) {
         if(mode==Mode.PLAYING) postInvalidateOnAnimation()
     }
     private fun drawGrid(c:Canvas,w:Float,h:Float) {
-        paint.color=Color.argb(24,cyan.red,cyan.green,cyan.blue); paint.strokeWidth=1f
+        paint.color=Color.argb(24,Color.red(cyan),Color.green(cyan),Color.blue(cyan)); paint.strokeWidth=1f
         for(i in 1..8) c.drawLine(w*i/9f,0f,w*i/9f,h,paint)
         for(i in 1..16) c.drawLine(0f,h*i/17f,w,h*i/17f,paint)
     }
@@ -68,16 +68,16 @@ class NeonGameView(context: Context) : View(context) {
         glow(c,x,y,8f,cyan)
         val p=Path().apply { moveTo(x,y-27); lineTo(x+19,y+18); lineTo(x,y+10); lineTo(x-19,y+18); close() }
         paint.color=cyan; paint.style=Paint.Style.STROKE; paint.strokeWidth=2.5f; c.drawPath(p,paint); paint.style=Paint.Style.FILL
-        paint.color=Color.argb(110,cyan.red,cyan.green,cyan.blue); c.drawCircle(x,y,5f,paint)
+        paint.color=Color.argb(110,Color.red(cyan),Color.green(cyan),Color.blue(cyan)); c.drawCircle(x,y,5f,paint)
     }
     private fun drawThing(c:Canvas,t:Thing,w:Float,h:Float) {
         val x=t.x*w; val y=t.y*h
         if(t.crystal) {
-            paint.color=Color.argb(45,cyan.red,cyan.green,cyan.blue); c.drawCircle(x,y,t.r*2.4f,paint)
+            paint.color=Color.argb(45,Color.red(cyan),Color.green(cyan),Color.blue(cyan)); c.drawCircle(x,y,t.r*2.4f,paint)
             val p=Path().apply { moveTo(x,y-t.r*1.5f); lineTo(x+t.r,y); lineTo(x,y+t.r*1.5f); lineTo(x-t.r,y); close() }
             paint.color=cyan; c.drawPath(p,paint)
         } else {
-            paint.color=Color.argb(55,pink.red,pink.green,pink.blue); c.drawCircle(x,y,t.r*2.2f,paint)
+            paint.color=Color.argb(55,Color.red(pink),Color.green(pink),Color.blue(pink)); c.drawCircle(x,y,t.r*2.2f,paint)
             paint.color=pink; paint.style=Paint.Style.STROKE; paint.strokeWidth=3f; c.drawRoundRect(x-t.r,y-t.r,x+t.r,y+t.r,7f,7f,paint); paint.style=Paint.Style.FILL
             paint.color=white; c.drawCircle(x,y,3f,paint)
         }
@@ -86,7 +86,7 @@ class NeonGameView(context: Context) : View(context) {
         text(c,"SCORE  $score",24f,42f,18f,white,true,Paint.Align.LEFT)
         text(c,"BEST  $best",24f,68f,12f,Color.LTGRAY,false,Paint.Align.LEFT)
         text(c,"◆ $crystals",w-88f,42f,18f,cyan)
-        paint.color=Color.argb(100,cyan.red,cyan.green,cyan.blue); paint.style=Paint.Style.STROKE; paint.strokeWidth=2f
+        paint.color=Color.argb(100,Color.red(cyan),Color.green(cyan),Color.blue(cyan)); paint.style=Paint.Style.STROKE; paint.strokeWidth=2f
         c.drawCircle(w-34f,40f,17f,paint); paint.style=Paint.Style.FILL
         text(c,if(mode==Mode.PAUSED) "▶" else "Ⅱ",w-34f,46f,17f,white)
     }
@@ -101,7 +101,7 @@ class NeonGameView(context: Context) : View(context) {
         text(c,"BEST SCORE  $best",w/2,h*.87f,14f,white,false)
     }
     private fun button(c:Canvas,x:Float,y:Float,label:String) {
-        paint.color=Color.argb(35,cyan.red,cyan.green,cyan.blue); c.drawRoundRect(x-112,y-28,x+112,y+28,16f,16f,paint)
+        paint.color=Color.argb(35,Color.red(cyan),Color.green(cyan),Color.blue(cyan)); c.drawRoundRect(x-112,y-28,x+112,y+28,16f,16f,paint)
         paint.color=cyan; paint.style=Paint.Style.STROKE; paint.strokeWidth=2f; c.drawRoundRect(x-112,y-28,x+112,y+28,16f,16f,paint); paint.style=Paint.Style.FILL
         text(c,label,x,y+7,17f,white)
     }
